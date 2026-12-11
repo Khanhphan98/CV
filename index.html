@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phan Dinh Khanh — Fullstack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f0f0f0;
+      color: #262626;
+      font-family: "EB Garamond", "Crimson Pro", "Times New Roman", Georgia, serif;
+      font-size: 10.5pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      padding: 20px 0;
+    }
+
+    strong {
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 14mm 16mm;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .page + .page {
+      margin-top: 20px;
+    }
+
+    .page-num {
+      position: absolute;
+      right: 16mm;
+      bottom: 8mm;
+      margin: 0;
+      font-size: 9.5pt;
+      line-height: 1;
+      color: #333333;
+      text-align: right;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 2px;
+      color: #1a1a1a;
+      font-size: 20pt;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .role {
+      margin: 0 0 3px;
+      color: #1a1a1a;
+      font-size: 11.5pt;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .loc {
+      margin: 0 0 3px;
+      color: #333333;
+      font-size: 10pt;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      color: #1a1a1a;
+      font-size: 10.5pt;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .dbl {
+      box-sizing: content-box;
+      height: 2px;
+      border-top: 1.5px solid #222;
+      border-bottom: 0.75px solid #222;
+    }
+
+    .dbl-head {
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .dbl-sum {
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 12px 0 10px;
+      padding: 4px 0;
+      background-color: #f2f2f2;
+      color: #1a1a1a;
+      font-size: 11pt;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 1.2px;
+      text-align: center;
+      text-transform: uppercase;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    h2 span {
+      display: inline-block;
+      padding-bottom: 1px;
+      border-bottom: 1px solid #333;
+    }
+
+    .summary {
+      max-width: 92%;
+      margin: 0 auto 12px;
+      text-align: center;
+    }
+
+    .entry {
+      display: flex;
+      align-items: baseline;
+      width: 100%;
+      margin: 2px 0 6px;
+      padding: 0;
+      color: #1a1a1a;
+      font-size: 11pt;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .gem {
+      margin-right: 6px;
+      font-size: 10pt;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .entry-title {
+      font-weight: 700;
+    }
+
+    .dots {
+      flex: 1;
+      height: 0;
+      margin: 0 8px 0.22em;
+      border-bottom: 1px dotted #777;
+      align-self: flex-end;
+    }
+
+    .when {
+      color: #4a4a4a;
+      font-size: 10pt;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .project-title,
+    .desc,
+    .resp,
+    .tech,
+    .sub,
+    .skills p {
+      margin: 0;
+    }
+
+    .desc {
+      margin: 3px 0;
+    }
+
+    .resp {
+      margin-bottom: 3px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      list-style-type: disc;
+    }
+
+    li {
+      margin-bottom: 3px;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    .tech {
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .tech-b {
+      font-style: italic;
+    }
+
+    .skills p + p {
+      margin-top: 1px;
+    }
+
+    .sub {
+      margin: 0 0 8px 16px;
+    }
+
+    h2,
+    .entry,
+    li {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .page {
+        width: auto;
+        min-height: 268mm;
+        margin: 0;
+        padding: 0 0 6mm;
+        background: #ffffff;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .page + .page {
+        margin-top: 0;
+      }
+
+      .page-num {
+        right: 0;
+        bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="page">
+      <header>
+        <h1>Phan Dinh Khanh</h1>
+        <p class="role">Fullstack Developer</p>
+        <p class="loc">Hanoi, Viet Nam — linkedin: <a href="https://www.linkedin.com/in/khanh-phan31109834/">khanh-phan31109834</a></p>
+        <div class="contact">
+          <a href="tel:+84961036816">(+84) 961.036.816</a>
+          <a href="mailto:khanhphan9898@gmail.com">khanhphan9898@gmail.com</a>
+        </div>
+        <div class="dbl dbl-head"></div>
+      </header>
+
+      <section>
+        <h2><span>Professional Summary</span></h2>
+        <p class="summary">
+          Fullstack Developer with 5+ years building SaaS and B2B products with <strong>Vue 3/Nuxt 3</strong>, <strong>TypeScript</strong>, and <strong>Node.js/Express</strong>. Led the migration of a legacy platform to <strong>Vue 3</strong>, designed the <strong>frontend and backend architecture</strong> from scratch, and built real-time features with <strong>WebSocket</strong>. Uses <strong>AI-assisted workflows</strong> to ship features faster.
+        </p>
+        <div class="dbl dbl-sum"></div>
+      </section>
+
+      <section>
+        <h2><span>Work Experience</span></h2>
+
+        <h3 class="entry">
+          <span class="gem">❖</span>
+          <span class="entry-title">Senior Frontend Developer, Sotatek Technology Company</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="when">Aug 2025 — Present</span>
+        </h3>
+
+        <article>
+          <p class="project-title"><strong>Hidol (Gamania)</strong> — B2C — Team: 8</p>
+          <p class="desc"><strong>Description:</strong> A B2C social platform connecting fans with artists and fandom communities in Taiwan.</p>
+          <p class="resp"><strong>Responsibilities:</strong></p>
+          <ul>
+            <li>Built and enhanced core features including <strong>Moment</strong>, <strong>User Profile</strong>, and <strong>Fanclub Feed</strong> with <strong>Nuxt 3</strong>, <strong>Vue 3</strong>, and <strong>Pinia</strong>.</li>
+            <li>Diagnosed <strong>SSR</strong> issues affecting <strong>SEO</strong> and content indexing, and worked with client-side developers to fix them.</li>
+            <li>Optimized <strong>News Feed</strong> rendering performance through better <strong>state management</strong>, component rendering, and <strong>infinite scrolling</strong>.</li>
+          </ul>
+          <p class="tech"><strong>Tech:</strong> Nuxt 3, Vue 3, TypeScript, Pinia, SCSS, Node.js</p>
+        </article>
+
+        <article>
+          <p class="project-title"><strong>Logpresso</strong> — B2B — Team: 9</p>
+          <p class="desc"><strong>Description:</strong> Enterprise Secure Web Gateway console for controlling and monitoring web access.</p>
+          <p class="resp"><strong>Responsibilities:</strong></p>
+          <ul>
+            <li>Built core features of the platform, including <strong>policy management</strong>, <strong>signatures</strong>, <strong>DLP</strong>, and <strong>analytics</strong>, with <strong>React</strong> and <strong>TypeScript</strong>.</li>
+            <li>Set up an <strong>AI-assisted workflow</strong> in Cursor (custom agent skills, human review, automated checks), cutting feature development time by an estimated <strong>~50%</strong> without lowering code quality.</li>
+            <li>Mentored teammates on code structure, clean code, and debugging, and had the lowest bug count on the team (per Jira and QC report).</li>
+          </ul>
+          <p class="tech"><strong>Tech:</strong> React, TypeScript, Tailwind CSS, Vite</p>
+        </article>
+
+        <h3 class="entry">
+          <span class="gem">❖</span>
+          <span class="entry-title">Full-stack Web Developer, iNET Software Company</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="when">Dec 2021 — May 2025</span>
+        </h3>
+
+        <article>
+          <p class="project-title"><strong>OnePortal</strong> — SaaS — Team: 5</p>
+          <p class="desc"><strong>Description:</strong> A SaaS self-service platform for managing iNET services, including Domain, Hosting, VPS, Cloud...</p>
+          <p class="resp"><strong>Responsibilities:</strong></p>
+          <ul>
+            <li>Led the migration of the platform from <strong>AngularJS to Vue 3</strong>, improving <strong>Lighthouse Performance score by 40%</strong> through frontend optimization.</li>
+            <li>Designed the <strong>frontend and backend architecture</strong> from scratch, and built a <strong>Node.js/Express</strong> backend as a middle layer connecting to existing <strong>Java</strong> systems.</li>
+            <li>Implemented <strong>authentication, session management, RBAC, and API middleware</strong>.</li>
+          </ul>
+        </article>
+      </section>
+
+    </article>
+
+    <article class="page">
+      <article>
+        <ul>
+          <li>Acted as lead developer: assigned tasks, reviewed code, and mentored teammates.</li>
+        </ul>
+        <p class="tech"><strong>Tech:</strong> Vue 3, TypeScript, Vite, Node.js, Express.js, MongoDB</p>
+      </article>
+
+      <article>
+        <p class="project-title"><strong>OneMail</strong> — SaaS — Team: 7</p>
+          <p class="desc"><strong>Description:</strong> Business webmail platform focused on secure and reliable email communication </p>
+          <p class="resp"><strong>Responsibilities:</strong></p>
+          <ul>
+            <li>Built the <strong>Messaging</strong> and <strong>Conversations</strong> features end to end, from UI to API, integrated with the <strong>Zimbra SOAP API</strong>.</li>
+            <li>Developed <strong>Email Filters, Signatures, Send Later</strong>, and a rich-text composer with <strong>TinyMCE</strong>.</li>
+          </ul>
+        <p class="tech"><strong>Tech:</strong> Vue 3, Express.js, MongoDB, TinyMCE, Zimbra SOAP API</p>
+      </article>
+
+      <article>
+        <p class="project-title"><strong>OnePanel</strong> — SaaS — Team: 7</p>
+        <p class="desc"><strong>Description:</strong> Web hosting and server management platform (website, domain, and WordPress management)</p>
+        <ul>
+          <li>Built security and server management modules: <strong>Google Authenticator 2FA, virus scanning, and a file manager</strong> for hosting servers.</li>
+          <li>Integrated a customized browser terminal with <strong>WebSocket (XTerm, Socket.io)</strong>, letting users run commands on the server directly from the browser.</li>
+          <li>Worked with the backend team to deliver the platform's core UI and features.</li>
+        </ul>
+        <p class="tech"><strong>Tech:</strong> Vue 3, Vite, Tailwind CSS, XTerm, Socket.io</p>
+      </article>
+
+      <section class="skills">
+        <h2><span>Skills</span></h2>
+        <p><strong>Frontend:</strong> React.js, TypeScript, Vue.js, Nuxt.js, JavaScript, Vite, Pinia, HTML, SCSS, Tailwind CSS, Ant Design</p>
+        <p><strong>Backend:</strong> Node.js, Express.js, Socket.IO, WebSocket, MongoDB, MySQL, RESTful APIs, JWT</p>
+        <p><strong>DevOps &amp; Tools:</strong> Git, Nginx, PM2, Linux, Docker, CI/CD</p>
+        <p><strong>Practices:</strong> Agile/Scrum, Jira, Code Review, Mentoring</p>
+        <p><strong>AI-assisted Development:</strong> Agent Harness, Custom Agent Skills, AI Workflow Orchestration</p>
+        <p><strong>Language:</strong> English B1 (Intermediate)</p>
+      </section>
+
+      <section>
+        <h2><span>EDUCATION</span></h2>
+        <h3 class="entry">
+          <span class="gem">❖</span>
+          <span class="entry-title">T3H INSTITUTE OF INFORMATION TECHNOLOGY</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="when">2022</span>
+        </h3>
+        <p class="sub">Earned Python Course Completion Certificate</p>
+        <h3 class="entry">
+          <span class="gem">❖</span>
+          <span class="entry-title">HANOI OPEN UNIVERSITY</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="when">2021</span>
+        </h3>
+        <p class="sub">Bachelor's Degree in Information Technology</p>
+      </section>
+
+    </article>
+  </main>
+</body>
+</html>
